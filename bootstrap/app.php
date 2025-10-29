@@ -10,9 +10,19 @@ return Application::configure(basePath: dirname(__DIR__))
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
     )
-    ->withMiddleware(function (Middleware $middleware): void {
-        //
+        ->withMiddleware(function (Middleware $middleware) {
+        // mendaftarkan alias route middleware
+        $middleware->alias([
+            'isAdmin' => \App\Http\Middleware\IsAdmin::class,
+            // tambahkan alias lain di sini
+        ]);
+        
+        // atau menambahkan ke grup "api"
+        $middleware->api(append: [
+            // e.g. SomeApiMiddleware::class,
+        ]);
     })
+    
     ->withExceptions(function (Exceptions $exceptions): void {
         //
     })->create();

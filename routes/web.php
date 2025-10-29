@@ -29,3 +29,21 @@ Route::get('/user/dashboard', function () {
 Route::get('/hello', function () {
     return "Halo, ini halaman percobaan route!";
 });
+
+use App\Http\Controllers\JobController;
+
+Route::get('/jobs', [JobController::class, 'index']);
+
+Route::get('/admin', function () {
+    return "Halaman Admin";
+})->middleware(['auth', 'isAdmin']);
+
+Route::get('/profile', function () {
+    return "Ini adalah Halaman Profil Anda.";
+})->middleware(['auth']);
+
+
+// Route /admin/jobs hanya bisa diakses oleh user dengan role 'admin'
+Route::get('/admin/jobs', function () {
+    return "Halaman Pengelolaan Lowongan Kerja Khusus Admin.";
+})->middleware(['auth', 'isAdmin']);
