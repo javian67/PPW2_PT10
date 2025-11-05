@@ -47,3 +47,7 @@ Route::get('/profile', function () {
 Route::get('/admin/jobs', function () {
     return "Halaman Pengelolaan Lowongan Kerja Khusus Admin.";
 })->middleware(['auth', 'isAdmin']);
+
+
+Route::resource('jobs',
+JobController::class)->middleware(['auth', 'isAdmin']);
